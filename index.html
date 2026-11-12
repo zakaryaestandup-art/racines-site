@@ -172,12 +172,16 @@
   const DATES = [
     { d: "28 FÉV.", t: "Drôlement Normands" },
     { d: "03 MARS", t: "Labo du Ducky" },
-    { d: "11 MARS", t: "Oh Ça Va (Rennes)" }
+    { d: "11 MARS", t: "Oh Ça Va (Rennes)" },
+    { d: "SAM. 16 JANV. 2027 · 21:00", t: "Le Havre · Le Petit Normandy · RACINES", url: "https://billetterie.theatrelenormandy.com/event/869800-zakaryae-racines", btn: "Réserver" },
+    { d: "VEN. 22 JANV. 2027 · 20:30", t: "Le Mans · Blue Zinc · One Man Show", url: "https://www.billetweb.fr/le-snam-comedy-club2", btn: "Réserver sur Billetweb" }
   ];
   document.getElementById("datesList").innerHTML = DATES.map(i => `
-    <div style="display:flex; justify-content:space-between; padding:15px 0; border-bottom:1px solid #222;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:15px 0; border-bottom:1px solid #222;">
       <div><strong>${i.d} — ${i.t}</strong></div>
-      <div style="font-weight:900; font-size:0.7rem; border:1px solid #444; padding:5px 10px; border-radius:20px;">À VENIR</div>
+      ${i.url
+        ? `<a href="${i.url}" target="_blank" rel="noopener" style="font-weight:900; font-size:0.7rem; border:1px solid #444; padding:5px 10px; border-radius:20px; color:inherit; text-decoration:none; text-align:center; max-width:40%;">${i.btn.toUpperCase()}</a>`
+        : `<div style="font-weight:900; font-size:0.7rem; border:1px solid #444; padding:5px 10px; border-radius:20px;">À VENIR</div>`}
     </div>
   `).join("");
 </script>
